@@ -89,7 +89,6 @@ pub mod anchor_counter {
         let counter = &mut ctx.accounts.counter;
         counter.count += 1;
         msg!("PDA {} count: {}", counter.key(), counter.count);
-        // Serialize the Anchor counter account, commit and undelegate
         counter.exit(&crate::ID)?;
         commit_and_undelegate_accounts(
             &ctx.accounts.payer,
